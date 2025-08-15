@@ -1,0 +1,313 @@
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    scroll-behavior: smooth;
+  }
+  
+  /* Navbar */
+  .navbar {
+    background: rgba(0, 0, 0, 0.7);
+    padding: 15px 0;
+    position: fixed;
+    width: 100%;
+    top: 0;
+    z-index: 100;
+  }
+  
+  .navbar .container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 90%;
+    margin: auto;
+  }
+  
+  .logo {
+    color: white;
+    font-size: 1.5rem;
+    font-weight: bold;
+    text-decoration: none;
+  }
+  
+  .nav-links {
+    list-style: none;
+    display: flex;
+    gap: 20px;
+  }
+  
+  .nav-links a {
+    color: white;
+    text-decoration: none;
+    font-weight: 500;
+  }
+  
+  .nav-links a:hover {
+    color: #ffcc00;
+  }
+  
+  /* Hero Section */
+  .hero {
+    position: relative;
+    width: 100%;
+    height: 700px;
+    background: url('https://avatars.mds.yandex.net/i?id=d3e8ac9b72b1ea834e1422718cb7594a15c5d148-5288513-images-thumbs&n=13') no-repeat center center/cover;
+  }
+  
+  .overlay {
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background-color: rgba(0, 0, 0, 0.5);
+  }
+  
+  .hero-content {
+    position: relative;
+    z-index: 1;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    color: white;
+    padding: 0 20px;
+  }
+  
+  .hero-content h1 {
+    font-size: 2.5rem;
+    margin-bottom: 10px;
+  }
+  
+  .hero-content h1 span {
+    color: #ffcc00;
+  }
+  
+  .hero-content p {
+    font-size: 1.2rem;
+    margin-bottom: 20px;
+  }
+  
+  .btn {
+    display: inline-block;
+    background-color: #ffcc00;
+    color: #000;
+    padding: 12px 25px;
+    text-decoration: none;
+    font-weight: bold;
+    border-radius: 5px;
+    transition: 0.3s;
+  }
+  
+  .btn:hover {
+    background-color: #e6b800;
+  }
+  
+  /* Sections */
+  section {
+    padding: 80px 0;
+  }
+  
+  .container {
+    width: 90%;
+    margin: auto;
+  }
+  
+  h2 {
+    text-align: center;
+    margin-bottom: 30px;
+    font-size: 2rem;
+  }
+  
+  /* Projects */
+  .project-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+  }
+  
+  /* Project card hover animation */
+.project-card {
+    background: white;
+    border-radius: 8px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    overflow: hidden;
+    text-align: center;
+    padding-bottom: 15px;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+  }
+  
+  .project-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+  }
+  
+  .project-card img {
+    width: 100%;
+    display: block;
+    transition: transform 0.4s ease;
+  }
+  
+  .project-card:hover img {
+    transform: scale(1.05);
+  }
+  
+  .project-card img {
+    width: 100%;
+    display: block;
+  }
+  
+  .project-card h3 {
+    margin: 10px 0 5px;
+  }
+  
+  .project-card p {
+    font-size: 0.9rem;
+    color: #555;
+    padding: 0 10px;
+  }
+  
+  /* Contact */
+  .contact form {
+    max-width: 500px;
+    margin: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+  }
+  
+  .contact input, 
+  .contact textarea {
+    padding: 10px;
+    font-size: 1rem;
+    border-radius: 5px;
+    border: 1px solid #ccc;
+  }
+  
+  .contact textarea {
+    resize: none;
+    height: 120px;
+  }
+  
+  /* Footer */
+  footer {
+    background: #222;
+    color: white;
+    text-align: center;
+    padding: 15px 0;
+    font-size: 0.9rem;
+  }
+  .about {
+    padding: 80px 20px;
+    background-color: #f9f9f9;
+    color: #333;
+  }
+  
+  .about-content {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 40px;
+  }
+  
+  .about-text {
+    flex: 1;
+    min-width: 300px;
+  }
+  
+  .about-text h2 {
+    font-size: 2rem;
+    margin-bottom: 20px;
+    color: #ff9900;
+  }
+  
+  .about-text p {
+    line-height: 1.6;
+    margin-bottom: 15px;
+  }
+  
+  .about-text .btn {
+    background-color: #ff9900;
+    color: white;
+    padding: 10px 20px;
+    text-decoration: none;
+    border-radius: 5px;
+  }
+  
+  .about-text .btn:hover {
+    background-color: #e68a00;
+  }
+  
+  .about-image {
+    flex: 1;
+    text-align: center;
+  }
+  
+  .about-image img {
+    border-radius: 10px;
+    width: 500px;
+    height: 500px;
+    object-fit: cover;
+  
+
+  }
+  
+  /* Card ichida tugmalar */
+.card-actions {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+    margin-top: 8px;
+  }
+  
+  .btn-card {
+    display: inline-block;
+    padding: 8px 14px;
+    background-color: #ff9900;
+    color: #fff;
+    text-decoration: none;
+    border-radius: 6px;
+    font-weight: 600;
+    transition: transform .2s ease, background-color .2s ease;
+  }
+  .btn-card:hover { background-color: #e68a00; transform: translateY(-2px); }
+  
+  .btn-ghost {
+    padding: 8px 14px;
+    background: #ffffff;
+    border: 2px solid #ff9900;
+    color: #ff9900;
+    border-radius: 6px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: transform .2s ease, background-color .2s ease, color .2s ease;
+  }
+  .btn-ghost:hover { background: #ff9900; color: #fff; transform: translateY(-2px); }
+  
+  /* (ixtiyoriy) Ichki preview modal */
+  .preview-modal.hidden { display: none; }
+  .preview-modal {
+    position: fixed; inset: 0;
+    background: rgba(0,0,0,.6);
+    display: grid; place-items: center;
+    z-index: 999;
+    padding: 20px;
+  }
+  .preview-body {
+    background: #111;
+    border-radius: 12px;
+    width: min(1100px, 95vw);
+    height: min(700px, 85vh);
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 20px 60px rgba(0,0,0,.35);
+  }
+  .preview-close {
+    position: absolute; top: 10px; right: 10px;
+    border: 0; background: #fff; border-radius: 50%;
+    width: 36px; height: 36px; cursor: pointer; font-size: 16px;
+  }
+  .preview-body iframe {
+    width: 100%; height: 100%; border: 0; background: #fff;
+  }
+  

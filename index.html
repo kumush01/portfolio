@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kumush Shukurova Portfolio</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar">
+    <div class="container">
+      <a href="#" class="logo">Kumush</a>
+      <ul class="nav-links">
+        <li><a href="#hero">Bosh sahifa</a></li>
+        <li><a href="#about">Men haqimda</a></li>
+        <li><a href="#projects">Ishlarim</a></li>
+        <li><a href="#contact">Kontakt</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section class="hero" id="hero">
+    <div class="overlay"></div>
+    <div class="hero-content">
+      <h1>Salom! Mening ismim <span>Kumush Shukurova</span></h1>
+      <p>Men Front-end dasturlash kursini tugatganman</p>
+      <a href="#projects" class="btn">Ishlarimni ko‘rish</a>
+    </div>
+  </section>
+
+ <!-- About Section -->
+<section id="about" class="about">
+    <div class="container">
+      <div class="about-content">
+        <div class="about-text">
+          <h2>O‘zim haqimda</h2>
+          <p>
+            Men Kumush Shukurova — kreativ va intiluvchan front-end dasturchiman. 
+            Front-end dasturlash kursini tugatib, HTML, CSS va JavaScript bo‘yicha 
+            mustahkam bilimlarga ega bo‘ldim.  
+            Yangi texnologiyalarni o‘rganishga qiziqaman va foydalanuvchi uchun qulay, 
+            chiroyli hamda zamonaviy veb-sahifalar yaratishni maqsad qilganman.
+          </p>
+          <p>
+            Bo‘sh vaqtimda dizayn ilhomlari izlayman, yangi texnologiyalarni sinab ko‘raman 
+            va shaxsiy loyihalarim ustida ishlayman.
+          </p>
+          <a href="#projects" class="btn">Ishlarimni ko‘rish</a>
+        </div>
+        <div class="about-image">
+          <img src="./photo_2025-08-14_23-19-47.jpg" alt="Kumush Shukurova">
+        </div>
+      </div>
+    </div>
+  </section>
+  
+
+ <!-- Projects -->
+<section class="projects" id="projects">
+    <div class="container">
+      <h2>Ishlarim</h2>
+      <div id="projectGrid" class="project-grid"></div>
+    </div>
+  </section>
+  
+  <!-- (ixtiyoriy) Modal preview — kerak bo‘lsa keyin yoqamiz -->
+  <div id="previewModal" class="preview-modal hidden">
+    <div class="preview-body">
+      <button class="preview-close" aria-label="Yopish">✕</button>
+      <iframe id="previewFrame" src="" title="Loyiha preview" loading="lazy"></iframe>
+    </div>
+  </div>
+  
+  <!-- JS ni body oxirida qo‘shing -->
+  <script>
+    // Loyihalar ro‘yxati — shu yerga o‘zingning URL/papkalarni yozasan
+    const PROJECTS = [
+      {
+        title: "kasmetika",
+        img: "https://avatars.mds.yandex.net/i?id=436372914d30943a4ca1788a09630c83099f6d3c-5239305-images-thumbs&n=13",
+        desc: "Oddiy portfolio maketi.",
+        demoLink: "https://kumush01.github.io/loyiha/" // yoki https://your-site.vercel.app
+      },
+      {
+        title: "restorant",
+        img: "https://avatars.mds.yandex.net/i?id=2a00000179e749fbdc07f847384e46eb0ebc-3333951-images-thumbs&n=13",
+        desc: "Restoran landing sahifasi.",
+        demoLink: "https://kumush01.github.io/loyiha2/"
+      },
+      {
+        title: "Shirinliklar",
+        img: "https://i.ytimg.com/vi/PmFicD9S8os/maxresdefault.jpg",
+        desc: "milliy shirinliklar",
+        demoLink: "https://kumush01.github.io/shirinlik/"
+      }
+    ];
+  
+    // Cardlarni generatsiya qilish
+    const grid = document.getElementById('projectGrid');
+    grid.innerHTML = PROJECTS.map(p => `
+      <div class="project-card">
+        <img src="${p.img}" alt="${p.title}">
+        <h3>${p.title}</h3>
+        <p>${p.desc}</p>
+        <div class="card-actions">
+          <a class="btn-card" href="${p.demoLink}" target="_blank" rel="noopener">Ko‘rish</a>
+          <!-- (ixtiyoriy) Ichida ochib ko‘rish tugmasi
+          <button class="btn-ghost" data-preview="${p.demoLink}">Ichida ko‘rish</button>
+          -->
+        </div>
+      </div>
+    `).join('');
+  
+    // (ixtiyoriy) Ichida ko‘rish modalini yoqish
+    const modal = document.getElementById('previewModal');
+    const frame = document.getElementById('previewFrame');
+    const closeBtn = modal.querySelector('.preview-close');
+  
+    grid.addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-preview]');
+      if (!btn) return;
+      frame.src = btn.getAttribute('data-preview');
+      modal.classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+    });
+  
+    closeBtn.addEventListener('click', () => {
+      frame.src = '';
+      modal.classList.add('hidden');
+      document.body.style.overflow = '';
+    });
+  
+    modal.addEventListener('click', (e) => {
+      if (e.target === modal) closeBtn.click();
+    });
+  </script>
+  
+
+  <!-- Contact -->
+  <section class="contact" id="contact">
+    <div class="container">
+      <h2>Kontakt</h2>
+      <form>
+        <input type="text" placeholder="Ismingiz" required>
+        <input type="email" placeholder="Email" required>
+        <textarea placeholder="Xabar..." required></textarea>
+        <button type="submit" class="btn">Yuborish</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <p>© 2025 Kumush Shukurova. Barcha huquqlar himoyalangan.</p>
+  </footer>
+
+</body>
+</html>
